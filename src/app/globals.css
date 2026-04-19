@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/*
+  HUMYX palette — shared with marketing site.
+  #1F3E39 darkest · #325A54 dark · #6A8D7A mid · #7E9691 light · #D3DDDC lightest
+*/
+
+:root {
+  --c-darkest: #1f3e39;
+  --c-dark: #325a54;
+  --c-mid: #6a8d7a;
+  --c-light: #7e9691;
+  --c-lightest: #d3dddc;
+
+  --bg: #0f2521;
+  --bg-raised: #162e2a;
+  --bg-card: rgba(255, 255, 255, 0.035);
+  --border: rgba(106, 141, 122, 0.22);
+  --border-strong: rgba(106, 141, 122, 0.45);
+  --text: #f4f7f5;
+  --text-soft: rgba(244, 247, 245, 0.72);
+  --text-muted: rgba(244, 247, 245, 0.48);
+  --accent: #d3dddc;
+  --accent-foreground: #0f2521;
+
+  --good: #7fc29b;
+  --warn: #e6b87a;
+  --bad: #e08070;
+
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow-deep: 0 22px 40px rgba(6, 20, 18, 0.38);
+  --shadow-soft: 0 10px 24px rgba(6, 20, 18, 0.24);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-card: var(--bg-raised);
+  --color-accent: var(--accent);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-dm-serif);
+  --radius: 14px;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(106, 141, 122, 0.12), transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(50, 90, 84, 0.25), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.005em;
+}
+
+em,
+.serif {
+  font-family: var(--font-dm-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(106, 141, 122, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(106, 141, 122, 0.4); }
+
+/* Utility: subtle glass card */
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(6px);
+}
+
+.glass-hover:hover {
+  border-color: var(--border-strong);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--c-mid);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
